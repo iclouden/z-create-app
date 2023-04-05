@@ -1,0 +1,21 @@
+{
+  "name": "z-create-app",
+  "version": "0.0.1",
+  "description": "创建各种项目模版的脚手架",
+  "scripts": {
+    "start": "node ./bin/z-create-app.js"
+  },
+  "bin": "./bin/z-create-app.js",
+  "author": "zum",
+  "license": "ISC",
+  "type": "module",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "inquirer": "^9.1.5"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.3"
+  }
+}

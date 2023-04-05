@@ -1,0 +1,36 @@
+{
+  "name": "tmp__appname__tmp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "exports": {
+    "require": "./index.js",
+    "import": "./index.mjs"
+  },
+  "typings": "index.d.ts",
+  "scripts": {
+    "test": "jest --runInBand --detectOpenHandles",
+    "coverage": "jest --coverage",
+    "build": "npm run build:js && npm run build:dts && npm run build:doc && copy /Y package.json dist && copy /Y LICENSE dist && copy /Y .\\README.md dist",
+    "build:js": "npx rollup -c --bundleConfigAsCjs",
+    "build:dts": "npx tsc && npx api-extractor run --local --verbose && rmdir /S/Q tmpOut && node scripts/postBuild",
+    "build:doc": "npx api-documenter markdown --input tmpApiOut --output docs/api && rmdir /S/Q tmpApiOut"
+  },
+  "author": "tmp__author__tmp",
+  "license": "ISC",
+  "devDependencies": {
+    "@microsoft/api-documenter": "^7.21.7",
+    "@microsoft/api-extractor": "^7.34.4",
+    "@types/chai": "^4.3.4",
+    "@types/jest": "^29.5.0",
+    "chai": "^4.3.7",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.3",
+    "rollup": "^3.20.2",
+    "rollup-plugin-typescript2": "^0.34.1"
+  },
+  "dependencies": {
+  }
+}
