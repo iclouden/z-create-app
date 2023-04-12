@@ -3,4 +3,5 @@ module.exports = `/*!
  * -----------------------------------------
  * Copyright (c) tmp__author__tmp.
  */
+
 `

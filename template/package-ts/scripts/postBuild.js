@@ -1,27 +1,28 @@
 /**
- * build:dts 构建成功后执行
+ * build 构建成功后执行
 */
 
 const fs = require('fs');
 const path = require('path');
 
-// remove private / protected index.d.ts
+const package = require('../package.json');
+// 处理 构建的后续（清理文件，附加静态文件）
 (() => {
-    let content = fs.readFileSync(path.resolve(__dirname, '../dist/index.d.ts'), 'utf-8');
-    content = content.replace(/\r?\n\s*(private|protected)\s+_.+;/ig, '');
-    content = content.replace(/\/\/\/ <reference types="node" \/>/ig, '');
+    [
+        path.resolve(__dirname, '../tmpOut'),
+        path.resolve(__dirname, '../tmpApiOut'),
+    ].forEach(dir => {
+        if (fs.existsSync(dir)) {
+            fs.rmSync(dir, { recursive: true });
+        }
+    });
 
-    content = require('./copyright') + '\n' + content;
+    let readMePath = path.resolve(__dirname, '../README.md');
+    fs.copyFileSync(readMePath, path.resolve(__dirname, '../dist/README.md'));
+    fs.copyFileSync(readMePath, path.resolve(__dirname, '../types/README.md'));
 
-    fs.writeFileSync(path.resolve(__dirname, '../dist/index.d.ts'), content, 'utf-8');
+    let licensePath = path.resolve(__dirname, '../LICENSE');
+    fs.copyFileSync(licensePath, path.resolve(__dirname, '../dist/LICENSE'));
+    fs.copyFileSync(licensePath, path.resolve(__dirname, '../types/LICENSE'));
+
 })();
-
-// replace __VERSION__ index.js/mjs
-[
-    path.resolve(__dirname, '../dist/index.js'),
-    path.resolve(__dirname, '../dist/index.mjs')
-].forEach(filepath => {
-    let content = fs.readFileSync(filepath, 'utf-8');
-    content = content.replace('__VERSION__', require('../package.json').version);;
-    fs.writeFileSync(filepath, content, 'utf-8');
-});

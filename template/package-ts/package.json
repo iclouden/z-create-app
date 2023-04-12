@@ -2,6 +2,7 @@
   "name": "tmp__appname__tmp",
   "version": "1.0.0",
   "description": "",
+  "typesDescription": "定义包",
   "main": "index.js",
   "exports": {
     "require": "./index.js",
@@ -11,10 +12,10 @@
   "scripts": {
     "test": "jest --runInBand --detectOpenHandles",
     "coverage": "jest --coverage",
-    "build": "npm run build:js && npm run build:dts && npm run build:doc && copy /Y package.json dist && copy /Y LICENSE dist && copy /Y .\\README.md dist",
+    "build": "npm run build:js && npm run build:dts && npm run build:doc && node scripts/postBuild",
     "build:js": "npx rollup -c --bundleConfigAsCjs",
-    "build:dts": "npx tsc && npx api-extractor run --local --verbose && rmdir /S/Q tmpOut && node scripts/postBuild",
-    "build:doc": "npx api-documenter markdown --input tmpApiOut --output docs/api && rmdir /S/Q tmpApiOut"
+    "build:dts": "npx tsc && npx api-extractor run --local --verbose && node scripts/postBuildDTS",
+    "build:doc": "npx api-documenter markdown --input tmpApiOut --output docs/api"
   },
   "author": "tmp__author__tmp",
   "license": "ISC",
@@ -30,7 +31,5 @@
     "typescript": "^5.0.3",
     "rollup": "^3.20.2",
     "rollup-plugin-typescript2": "^0.34.1"
-  },
-  "dependencies": {
   }
 }
