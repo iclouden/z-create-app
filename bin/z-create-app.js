@@ -3,7 +3,8 @@ import path from 'path';
 import fs from 'fs';
 import inquirer from 'inquirer';
 import { fileURLToPath } from 'url';
-debugger
+
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const templateUrl = `../template`;
@@ -22,6 +23,8 @@ function deleteFolder(filePath) {
         fs.rmdirSync(filePath);
     }
 }
+
+const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json')));
 
 /**
  * 按层级遍历目录（非递归实现），每一个层级触发回调，允许停止
@@ -60,6 +63,8 @@ const AppTypes = [
     },
 ]
 
+
+console.log(`${pkg.name} ${pkg.version}`);
 
 const { appType, appName, appAuthor } = await inquirer.prompt([
     {
