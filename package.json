@@ -1,6 +1,6 @@
 {
   "name": "z-create-app",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "创建各种项目模版的脚手架",
   "scripts": {
     "start": "node ./bin/z-create-app.js"
@@ -13,9 +13,9 @@
     "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
-    "inquirer": "^9.1.5"
+    "inquirer": "^9.2.12"
   },
   "devDependencies": {
-    "@types/inquirer": "^9.0.3"
+    "@types/inquirer": "^9.0.7"
   }
 }
