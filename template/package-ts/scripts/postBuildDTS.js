@@ -13,7 +13,7 @@ const package = require('../package.json');
     content = content.replace(/\r?\n\s*(private|protected)\s+_.+;/ig, '');
     content = content.replace(/\/\/\/ <reference types="node" \/>/ig, '');
     // 输出的js和mjs由rollup负责加上头部，d.ts文件这里拼上
-    content = require('./copyright') + '\n' + content;
+    content = require('./copyright') + '\n' + content + require('./appendDefinitelyTyped');
 
     // dist 里的 index.d.ts
     fs.writeFileSync(path.resolve(__dirname, '../dist/index.d.ts'), content, 'utf-8');
@@ -27,9 +27,8 @@ const package = require('../package.json');
     // types包
     const typesDir = path.resolve(__dirname, '../types');
     if (!fs.existsSync(typesDir)) fs.mkdirSync(typesDir);
-    // types包 里的 index.d.ts, 需要附加额外的内容
-    let typesPackageDTFile = content + require('./appendDefinitelyTyped');
-    fs.writeFileSync(path.resolve(typesDir, 'index.d.ts'), typesPackageDTFile, 'utf-8');
+    // types包 里的 index.d.ts
+    fs.writeFileSync(path.resolve(typesDir, 'index.d.ts'), content, 'utf-8');
     // types包 里的 package.json 文件
     const typesPackage = JSON.parse(JSON.stringify(package));
     typesPackage.name = distPackage.name + "-types";
