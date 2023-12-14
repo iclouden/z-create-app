@@ -96,7 +96,7 @@ let toDirPath = path.resolve(process.cwd(), './' + appName);
 let exist = fs.existsSync(toDirPath);
 if (exist) {
     const { isCover } = await inquirer.prompt([
-        { type: 'confirm', name: 'isCover', message: `已存在目录${appName}，是否删除？` },
+        { type: 'confirm', name: 'isCover', message: `已存在目录${appName}，是否删除再创建？（否则直接创建到该目录中）` },
     ]);
     if (isCover) {
         deleteFolder(toDirPath);

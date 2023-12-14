@@ -18,11 +18,15 @@ const package = require('../package.json');
     });
 
     let readMePath = path.resolve(__dirname, '../README.md');
-    fs.copyFileSync(readMePath, path.resolve(__dirname, '../dist/README.md'));
-    fs.copyFileSync(readMePath, path.resolve(__dirname, '../types/README.md'));
+    if (fs.existsSync(readMePath)) {
+        fs.copyFileSync(readMePath, path.resolve(__dirname, '../dist/README.md'));
+        fs.copyFileSync(readMePath, path.resolve(__dirname, '../types/README.md'));
+    }
 
     let licensePath = path.resolve(__dirname, '../LICENSE');
-    fs.copyFileSync(licensePath, path.resolve(__dirname, '../dist/LICENSE'));
-    fs.copyFileSync(licensePath, path.resolve(__dirname, '../types/LICENSE'));
+    if (fs.existsSync(licensePath)) {
+        fs.copyFileSync(licensePath, path.resolve(__dirname, '../dist/LICENSE'));
+        fs.copyFileSync(licensePath, path.resolve(__dirname, '../types/LICENSE'));
+    }
 
 })();
