@@ -22,7 +22,7 @@ const config = {
 };
 
 if (process.env.prod !== '1' || process.env.NODE_OPTIONS.includes('--inspect')) {
-    // 非生产（CI）环境，或者调试环境，都将超时时间修改为最大
+    // 非生产环境，或者调试环境，都将超时时间修改为最大
     config.testTimeout = 99999999;
 }
 

@@ -21,9 +21,7 @@ const configs = {
             file: './dist/iife/index.js',
             banner: copyright,
             outro: (chunk) => {
-                return `window.defineWsTest = define;`;
-                // 这里可以执行挂载到全局的代码，如：
-                //return `extendToGlobal();`;
+                return `window['tmp__appname__tmp'] = exports;`;
             },
         },
     ],

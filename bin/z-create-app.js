@@ -114,6 +114,12 @@ levelDirEach(tplDir, (files, nextDirs) => {
     return true;
 })
 
+function replaceTmp(inp) {
+    return inp
+        .replace(/tmp__remove__tmp/ig, '')
+        .replace(/tmp__appname__tmp/ig, appName)
+        .replace(/tmp__author__tmp/ig, appAuthor);
+}
 // 目录创建一遍
 tplDirs.forEach(dir => {
     let reDir = path.relative(tplDir, dir);
@@ -123,13 +129,11 @@ tplDirs.forEach(dir => {
 });
 // 文件拷贝一遍
 tplFiles.forEach(fullFile => {
-    let reFile = path.relative(tplDir, fullFile);
+    let reFile = replaceTmp(path.relative(tplDir, fullFile));
     if (reFile.includes('node_modules')) return;
     let toFile = path.resolve(toDirPath, reFile);
 
-    let content = fs.readFileSync(fullFile, 'utf-8')
-        .replace('tmp__appname__tmp', appName)
-        .replace('tmp__author__tmp', appAuthor);
+    let content = replaceTmp(fs.readFileSync(fullFile, 'utf-8'));
 
     fs.writeFileSync(toFile, content, 'utf-8');
 });
