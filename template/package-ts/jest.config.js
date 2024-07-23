@@ -6,7 +6,7 @@ process.setMaxListeners(0)
 const config = {
     preset: "jest-puppeteer",
     // preset: 'ts-jest',
-    testEnvironment: 'node',
+    testEnvironment: 'jsdom',
     roots: [
         "<rootDir>/test"
     ],
